@@ -1,0 +1,6 @@
+{%- comment -%}
+  Runs for every publication, after the theme has built the venue text.
+  Trims the trailing whitespace that `additional_info` leaves behind, so the
+  venue line reads "…University of Maryland, 2026" rather than "…Maryland , 2026".
+{%- endcomment -%}
+{%- capture entrytype -%}{{ entrytype | strip }}{%- endcapture -%}

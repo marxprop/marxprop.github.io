@@ -1,0 +1,14 @@
+# Numbers shown on the repositories page before the live values load from GitHub.
+# The page refreshes them in the browser, so these only need to be roughly right.
+# Snapshot taken 2026-12-07.
+users:
+  marxprop:
+    bio: ""
+    repos: 27
+    followers: 8
+repos:
+  OpendTect/dgbpy:
+    description: dgbpy is a framework for research and deployment of machine learning models from seismic and well data.
+    language: Python
+    stars: 14
+    forks: 6

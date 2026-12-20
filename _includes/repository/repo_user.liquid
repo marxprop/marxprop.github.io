@@ -1,0 +1,33 @@
+{%- comment -%}
+  Local replacement for the theme's GitHub user card: a plain HTML card instead of
+  an image from a third-party stats service. Values come from _data/github_stats.yml
+  and are refreshed in the browser by assets/js/repo-cards.js.
+{%- endcomment -%}
+{% assign user_stats = site.data.github_stats.users[include.username] %}
+
+<div class="repo p-2">
+  <a
+    class="repo-card repo-card-user"
+    href="https://github.com/{{ include.username }}"
+    data-github-user="{{ include.username }}"
+    {% if user_stats %}
+      data-prefilled="true"
+    {% endif %}
+  >
+    <div class="repo-card-header">
+      <i class="fa-brands fa-github repo-card-icon"></i>
+      <span class="repo-card-name">{{ include.username }}</span>
+    </div>
+    <p class="repo-card-description">
+      {%- if user_stats.bio and user_stats.bio != '' -%}
+        {{ user_stats.bio | escape }}
+      {%- else -%}
+        @{{ include.username }} on GitHub
+      {%- endif -%}
+    </p>
+    <div class="repo-card-meta">
+      <span class="repo-card-repos"><i class="fa-solid fa-book"></i> {{ user_stats.repos | default: '—' }} repos</span>
+      <span class="repo-card-followers"><i class="fa-solid fa-users"></i> {{ user_stats.followers | default: '—' }} followers</span>
+    </div>
+  </a>
+</div>

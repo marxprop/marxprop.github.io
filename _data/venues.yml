@@ -1,0 +1,6 @@
+# Optional links and colours for the badges shown to the left of publications.
+# Keys are matched against the "abbr" field in _bibliography/papers.bib. Example:
+# "First Break":
+#   url: https://example.com
+#   color: "#00369f"
+{}

@@ -1,0 +1,6 @@
+# Links for co-authors in the publication list. Keys are lower-cased last names without accents.
+# Example:
+# "lastname":
+#   - firstname: ["First", "F."]
+#     url: https://example.com
+{}

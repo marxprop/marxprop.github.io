@@ -1,0 +1,7 @@
+github_users:
+  - marxprop
+
+repo_description_lines_max: 2
+
+github_repos:
+  - OpendTect/dgbpy

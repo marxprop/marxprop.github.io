@@ -1,0 +1,1005 @@
+/*******************************************************************************
+ * Site theme: drafting language
+ *
+ * Everything is an outline: hairlines, square corners, mono labels, no filled
+ * boxes. Loaded last from assets/css/main.scss, so it overrides the
+ * al_folio_core defaults. The margin drawings and the small amount of motion
+ * come from assets/js/mo-field.js; without JavaScript the page is simply static.
+ *
+ * Colour: a cool slate base, neutral ink for text, and two accents with one job
+ * each. They are complementary (blue ↔ amber), so the warm one stands out while
+ * staying rare.
+ *   --global-theme-color / --mo-accent-rgb   cool accent: links, focus, the things
+ *                                            you can act on (keep the two in sync)
+ *   --mo-signal-rgb                          warm accent: background activity only
+ *   --global-bg-color                        page background
+ *   --mo-field-strength                      how visible the margin drawings are
+ *   --mo-font-sans / -mono                   fonts (loaded in _config.yml → google_fonts)
+ *
+ * Note: the gem's Tailwind utilities that carry `!important` (.p-3, .mt-5,
+ * .table-borderless …) live in a cascade layer and cannot be overridden here.
+ ******************************************************************************/
+
+// ─── Palette: light ──────────────────────────────────────────────────────────
+
+:root {
+  --mo-font-sans: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+  --mo-font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --mo-radius: 2px;
+  --mo-ease: cubic-bezier(0.22, 1, 0.36, 1);
+
+  --global-bg-color: #f3f5f8;
+  --global-code-bg-color: rgb(30 50 75 / 0.06);
+  --global-text-color: #2a313a;
+  --global-text-color-light: #5d6875;
+  --global-theme-color: #1c64a6;
+  --global-hover-color: #134a7d;
+  --global-hover-text-color: #ffffff;
+  --global-footer-bg-color: #f3f5f8;
+  --global-footer-text-color: #5d6875;
+  --global-footer-link-color: #2a313a;
+  --global-distill-app-color: #5d6875;
+  --global-divider-color: rgb(30 50 75 / 0.15);
+  --global-card-bg-color: #f9fafc;
+  --global-highlight-color: #a8641a;
+  --global-back-to-top-bg-color: rgb(243 245 248 / 0.8);
+  --global-back-to-top-text-color: #2a313a;
+  --global-newsletter-bg-color: #f9fafc;
+  --global-newsletter-text-color: #2a313a;
+
+  --mo-ink-rgb: 30 50 75;
+  --mo-accent-rgb: 28 100 166;
+  --mo-signal-rgb: 178 106 20;
+  --mo-text-strong: #0f1620;
+  --mo-line-strong: rgb(30 50 75 / 0.34);
+  --mo-surface: rgb(255 255 255 / 0.55);
+  --mo-nav-bg: rgb(243 245 248 / 0.82);
+  --mo-field-rgb: 40 62 92;
+  --mo-field-strength: 0.15;
+}
+
+// ─── Palette: dark (slate, default) ──────────────────────────────────────────
+
+html[data-theme="dark"] {
+  --global-bg-color: #131a22;
+  --global-code-bg-color: rgb(170 195 225 / 0.07);
+  --global-text-color: #c5ccd6;
+  --global-text-color-light: #8a95a3;
+  --global-theme-color: #7cc0f5;
+  --global-hover-color: #a9d7fb;
+  --global-hover-text-color: #131a22;
+  --global-footer-bg-color: #131a22;
+  --global-footer-text-color: #8a95a3;
+  --global-footer-link-color: #c5ccd6;
+  --global-distill-app-color: #8a95a3;
+  --global-divider-color: rgb(170 195 225 / 0.14);
+  --global-card-bg-color: #19212b;
+  --global-highlight-color: #ecb868;
+  --global-back-to-top-bg-color: rgb(19 26 34 / 0.8);
+  --global-back-to-top-text-color: #c5ccd6;
+  --global-newsletter-bg-color: #19212b;
+  --global-newsletter-text-color: #c5ccd6;
+
+  --mo-ink-rgb: 198 212 230;
+  --mo-accent-rgb: 124 192 245;
+  --mo-signal-rgb: 236 184 104;
+  --mo-text-strong: #eef2f7;
+  --mo-line-strong: rgb(170 195 225 / 0.3);
+  --mo-surface: rgb(170 195 225 / 0.04);
+  --mo-nav-bg: rgb(19 26 34 / 0.8);
+  --mo-field-rgb: 170 192 220;
+  --mo-field-strength: 0.15;
+}
+
+// ─── Background ──────────────────────────────────────────────────────────────
+// One flat page colour. The margin drawings are a canvas painted by
+// assets/js/mo-field.js; it sits between that colour and the text.
+// (No footer is rendered, so the body only needs some breathing room at the end.)
+
+body {
+  padding-bottom: 4rem;
+}
+
+.mo-field {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+// ─── Base typography ─────────────────────────────────────────────────────────
+
+html {
+  scrollbar-color: var(--mo-line-strong) transparent;
+}
+
+body {
+  font-family: var(--mo-font-sans);
+  font-size: 1.02rem;
+  font-weight: 400;
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: rgb(var(--mo-accent-rgb) / 0.28);
+  color: var(--mo-text-strong);
+}
+
+:focus-visible {
+  outline: 1px solid var(--global-theme-color);
+  outline-offset: 3px;
+  border-radius: var(--mo-radius);
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  color: var(--mo-text-strong);
+}
+
+strong,
+b {
+  font-weight: 600;
+  color: var(--mo-text-strong);
+}
+
+code,
+pre,
+kbd,
+samp {
+  font-family: var(--mo-font-mono);
+}
+
+pre {
+  border: 1px solid var(--global-divider-color);
+  border-radius: var(--mo-radius);
+  padding: 0.9rem 1.1rem;
+  font-size: 0.85rem;
+}
+
+code {
+  border-radius: var(--mo-radius);
+}
+
+blockquote {
+  background: transparent;
+  border-left: 1px solid var(--mo-line-strong);
+  font-size: 1.05rem;
+}
+
+// Links inside running text: accent with a hairline underline that firms up on hover
+.post article :is(p, li, td) a:not(.btn):not(.repo-card):not(.publications a) {
+  text-decoration: underline;
+  text-decoration-color: rgb(var(--mo-accent-rgb) / 0.4);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.22em;
+  transition:
+    color 0.25s ease,
+    text-decoration-color 0.25s ease;
+
+  &:hover {
+    color: var(--global-hover-color);
+    text-decoration-color: currentColor;
+  }
+}
+
+// ─── Page header ─────────────────────────────────────────────────────────────
+
+.post-header {
+  margin-bottom: 2rem;
+}
+
+.post-title {
+  margin-bottom: 0.6rem;
+  font-size: clamp(2.1rem, 4.6vw, 3.1rem);
+  font-weight: 300;
+  line-height: 1.05;
+  letter-spacing: -0.035em;
+
+  &,
+  span {
+    color: var(--mo-text-strong);
+  }
+
+  .font-weight-bold {
+    font-weight: 600;
+  }
+
+  // inner pages read as a path: "/publications"
+  // (flex trims the stray whitespace some layouts leave inside the <h1>)
+  &:not(:has(.font-weight-bold)) {
+    display: flex;
+    align-items: baseline;
+    gap: 0.14em;
+
+    &::before {
+      content: "/";
+      font-family: var(--mo-font-mono);
+      font-weight: 400;
+      color: var(--global-theme-color);
+    }
+  }
+}
+
+.post-header .post-description {
+  max-width: 44rem;
+  color: var(--global-text-color-light);
+}
+
+.post-header .desc:empty,
+.post-header .post-description:empty {
+  display: none;
+}
+
+// home page: one quiet line of metadata under the name
+.post-header .desc {
+  margin: 0.9rem 0 0;
+  font-family: var(--mo-font-mono);
+  font-size: 0.72rem;
+  font-weight: 400;
+  line-height: 1.6;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--global-text-color-light);
+}
+
+// ─── Section labels ──────────────────────────────────────────────────────────
+// "□ NEWS ───────────" instead of a large heading. Long-form posts keep normal h2s.
+
+.post > article:not(.post-content) > h2,
+.publications h2.bibliography {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  margin: 3.5rem 0 1.25rem;
+  padding: 0;
+  border: 0;
+  font-family: var(--mo-font-mono);
+  font-size: 0.72rem;
+  font-weight: 500;
+  line-height: 1.5;
+  letter-spacing: 0.16em;
+  text-align: left;
+  text-transform: uppercase;
+  color: var(--global-text-color-light);
+
+  &::before {
+    content: "";
+    flex: none;
+    width: 7px;
+    height: 7px;
+    border: 1px solid var(--global-theme-color);
+  }
+
+  &::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: var(--global-divider-color);
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+    transition: color 0.25s ease;
+
+    &::after {
+      content: "\2192";
+      display: inline-block;
+      margin-left: 0.6em;
+      opacity: 0;
+      transform: translateX(-0.4em);
+      transition:
+        opacity 0.3s ease,
+        transform 0.4s var(--mo-ease);
+    }
+
+    &:hover {
+      color: var(--global-theme-color);
+      text-decoration: none;
+
+      &::after {
+        opacity: 1;
+        transform: none;
+      }
+    }
+  }
+}
+
+.post > article > hr {
+  margin: 2.5rem 0;
+  border: 0;
+  border-top: 1px solid var(--global-divider-color);
+
+  // the section label that follows already draws a rule
+  &:has(+ h2) {
+    display: none;
+  }
+}
+
+// ─── Navbar ──────────────────────────────────────────────────────────────────
+// Plain text tabs; the current page is set in bold. One hairline outline rests on
+// it and glides to whichever tab the cursor is over (mo-field.js moves it).
+// Height is kept at 56px + 1px border; the scroll progress bar is pinned to it.
+
+.navbar {
+  background-color: var(--mo-nav-bg);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  opacity: 1;
+  transition:
+    background-color 0.4s ease,
+    border-color 0.4s ease;
+}
+
+// at the very top of a page the bar dissolves into the background
+@media (min-width: 576px) {
+  .mo-js:not(.mo-scrolled) .navbar {
+    border-bottom-color: transparent;
+    background-color: transparent;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+
+.navbar.navbar-light {
+  .navbar-brand {
+    font-size: 1.05rem;
+    line-height: 1.875rem;
+    letter-spacing: -0.01em;
+    color: var(--mo-text-strong);
+
+    .font-weight-bold {
+      font-weight: 600;
+    }
+  }
+
+  // social icons shown in place of the name on the home page
+  .navbar-brand.social {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.3125rem 0;
+    font-size: 1rem;
+
+    a {
+      display: inline-flex;
+
+      img,
+      svg {
+        width: 1rem;
+        height: 1rem;
+        margin: 0;
+      }
+
+      i::before {
+        color: var(--global-text-color-light);
+        transition: color 0.25s ease;
+      }
+
+      &:hover i::before {
+        color: var(--mo-text-strong);
+      }
+    }
+  }
+
+  .navbar-nav .nav-item > a.nav-link {
+    position: relative;
+    padding: 0.5rem 0.8rem;
+    font-family: var(--mo-font-mono);
+    font-size: 0.8rem;
+    font-weight: 400;
+    line-height: 1.5rem;
+    letter-spacing: 0;
+    color: var(--global-text-color-light);
+    transition: color 0.25s ease;
+
+    &:hover,
+    &:focus-visible {
+      color: var(--mo-text-strong);
+    }
+  }
+
+  // the current page is marked by weight, so it stays obvious while the outline
+  // is away following the cursor
+  .navbar-nav .nav-item.active > a.nav-link {
+    font-weight: 600;
+    color: var(--mo-text-strong);
+  }
+
+  // search: a small key-cap outline
+  .navbar-nav .nav-item #search-toggle .nav-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    margin-left: 0.6rem;
+    padding: 0.15rem 0.55rem;
+    border: 1px solid var(--global-divider-color);
+    border-radius: var(--mo-radius);
+    font-family: var(--mo-font-mono);
+    font-size: 0.68rem;
+    line-height: 1.25rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--global-text-color-light);
+    transition:
+      color 0.25s ease,
+      border-color 0.25s ease;
+
+    &:hover {
+      border-color: var(--mo-line-strong);
+      color: var(--mo-text-strong);
+    }
+  }
+}
+
+// the outline itself; lives inside the current page's tab
+.mo-nav-pill {
+  position: absolute;
+  inset: 6px 0;
+  z-index: -1;
+  border: 1px solid rgb(var(--mo-accent-rgb) / 0.55);
+  border-radius: var(--mo-radius);
+  pointer-events: none;
+  transition:
+    transform 0.5s var(--mo-ease),
+    width 0.5s var(--mo-ease);
+}
+
+#light-toggle {
+  margin-left: 0.4rem;
+  font-size: 0.9rem;
+  color: var(--global-text-color-light);
+  transition: color 0.25s ease;
+
+  &:hover {
+    color: var(--mo-text-strong);
+  }
+}
+
+.fa-half-sun-moon::before,
+.fa-half-sun-moon::after {
+  color: var(--global-text-color-light);
+}
+
+#light-toggle:hover .fa-half-sun-moon::before,
+#light-toggle:hover .fa-half-sun-moon::after {
+  color: var(--mo-text-strong);
+}
+
+@media (min-width: 576px) {
+  .navbar .navbar-nav {
+    align-items: center;
+  }
+
+  #light-toggle {
+    transform: none;
+  }
+}
+
+// narrow tablets: tighter tabs and an icon-only search chip so the row still fits
+@media (min-width: 576px) and (max-width: 767.98px) {
+  .navbar.navbar-light .navbar-nav .nav-item > a.nav-link {
+    padding-inline: 0.55rem;
+  }
+
+  .navbar.navbar-light .navbar-nav .nav-item #search-toggle .nav-link {
+    gap: 0;
+    font-size: 0;
+
+    i {
+      font-size: 0.72rem;
+    }
+  }
+}
+
+// phones: tabs stack into a list
+@media (max-width: 575.98px) {
+  // the open menu covers page content, so the bar is nearly opaque here
+  .navbar {
+    background-color: color-mix(in srgb, var(--global-bg-color) 96%, transparent);
+  }
+
+  .navbar .navbar-collapse-main {
+    padding: 0.5rem 0 0.75rem;
+  }
+
+  .navbar .navbar-menu-list > .nav-item {
+    width: 100%;
+  }
+
+  .navbar.navbar-light .navbar-nav .nav-item > a.nav-link {
+    padding: 0.55rem 0.9rem;
+  }
+
+  .mo-nav-pill {
+    inset: 2px 0;
+  }
+
+  .navbar.navbar-light .navbar-nav .nav-item #search-toggle .nav-link {
+    margin: 0.5rem 0 0.25rem 0.9rem;
+  }
+
+  #light-toggle {
+    margin-left: 0.6rem;
+  }
+}
+
+.navbar-toggler .icon-bar {
+  height: 1px;
+}
+
+.navbar .dropdown-menu {
+  border-radius: var(--mo-radius);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  box-shadow: none;
+}
+
+progress {
+  height: 1px;
+}
+
+ninja-keys {
+  --ninja-font-family: var(--mo-font-sans);
+}
+
+// ─── Home: profile photo ─────────────────────────────────────────────────────
+// The photo is left untouched. Four corner marks sit just outside it and open
+// by a few pixels when the pointer is over the photo.
+
+.profile figure {
+  --frame: 10px;
+
+  position: relative;
+  margin: var(--frame);
+
+  img {
+    display: block;
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  &::before {
+    --b: rgb(var(--mo-accent-rgb) / 0.9);
+    --l: 12px;
+    --w: 1px;
+
+    content: "";
+    position: absolute;
+    inset: calc(var(--frame) * -1);
+    pointer-events: none;
+    background:
+      linear-gradient(var(--b), var(--b)) top left / var(--l) var(--w) no-repeat,
+      linear-gradient(var(--b), var(--b)) top left / var(--w) var(--l) no-repeat,
+      linear-gradient(var(--b), var(--b)) top right / var(--l) var(--w) no-repeat,
+      linear-gradient(var(--b), var(--b)) top right / var(--w) var(--l) no-repeat,
+      linear-gradient(var(--b), var(--b)) bottom left / var(--l) var(--w) no-repeat,
+      linear-gradient(var(--b), var(--b)) bottom left / var(--w) var(--l) no-repeat,
+      linear-gradient(var(--b), var(--b)) bottom right / var(--l) var(--w) no-repeat,
+      linear-gradient(var(--b), var(--b)) bottom right / var(--w) var(--l) no-repeat;
+    transition: inset 0.6s var(--mo-ease);
+  }
+
+  &:hover::before {
+    inset: calc(var(--frame) * -1 - 3px);
+  }
+}
+
+.profile .more-info {
+  margin-top: 0.4rem;
+  padding-inline: 10px;
+  font-family: var(--mo-font-mono);
+  font-size: 0.68rem;
+  line-height: 1.7;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+
+  &,
+  p {
+    color: var(--global-text-color-light);
+  }
+
+  p {
+    display: block;
+  }
+}
+
+@media (min-width: 576px) {
+  .profile.float-right {
+    margin-left: 2rem;
+    margin-bottom: 1rem;
+  }
+
+  .profile.float-left {
+    margin-right: 2rem;
+    margin-bottom: 1rem;
+  }
+}
+
+// phones: a portrait-sized photo above the text rather than a full-bleed one
+@media (max-width: 575.98px) {
+  .profile.float-right,
+  .profile.float-left {
+    float: none;
+    width: min(72%, 17rem);
+    margin: 0 0 1.75rem;
+  }
+}
+
+// ─── News ────────────────────────────────────────────────────────────────────
+
+.news {
+  table {
+    margin-bottom: 0;
+  }
+
+  // .table-borderless forbids real borders, so rows are separated with a hairline image
+  tr + tr {
+    background: linear-gradient(var(--global-divider-color), var(--global-divider-color)) top / 100% 1px no-repeat;
+  }
+
+  th {
+    padding: 0.95rem 1rem 0.85rem 0;
+    font-family: var(--mo-font-mono);
+    font-size: 0.72rem;
+    font-weight: 400;
+    line-height: 1.75;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    color: var(--global-text-color-light);
+  }
+
+  td {
+    padding: 0.85rem 0;
+    color: var(--global-text-color);
+  }
+}
+
+// ─── Publications ────────────────────────────────────────────────────────────
+
+.publications {
+  margin-top: 0;
+
+  h2.bibliography {
+    margin-top: 2.5rem;
+    margin-bottom: 0.75rem;
+    color: var(--global-text-color-light);
+  }
+
+  ol.bibliography li {
+    // bleed stays inside the container's 15px gutter, so no sideways scroll on phones
+    margin: 0 -0.875rem 0.25rem;
+    padding: 1rem 0.875rem;
+    border: 1px solid transparent;
+    border-radius: var(--mo-radius);
+    transition:
+      background-color 0.4s ease,
+      border-color 0.4s ease;
+
+    // --mx / --my are set by mo-field.js so the light follows the cursor
+    &:hover {
+      border-color: var(--global-divider-color);
+      background-color: var(--mo-surface);
+      background-image: radial-gradient(18rem circle at var(--mx, 50%) var(--my, 50%), rgb(var(--mo-accent-rgb) / 0.07), transparent 72%);
+    }
+
+    .abbr {
+      margin-bottom: 0;
+
+      abbr {
+        margin: 0.2rem 0 0.5rem;
+        padding: 0.45em 0.5em;
+        border: 1px solid var(--mo-line-strong);
+        border-radius: var(--mo-radius);
+        background-color: transparent;
+        font-family: var(--mo-font-mono);
+        font-size: 0.62rem;
+        font-weight: 500;
+        letter-spacing: 0.1em;
+        text-decoration: none;
+        text-transform: uppercase;
+        color: var(--global-text-color) !important;
+
+        a {
+          color: inherit;
+        }
+      }
+    }
+
+    .title {
+      font-weight: 600;
+      line-height: 1.45;
+      color: var(--mo-text-strong);
+    }
+
+    .author {
+      margin-top: 0.2rem;
+      font-size: 0.95rem;
+      color: var(--global-text-color-light);
+
+      > em {
+        border-bottom-color: rgb(var(--mo-accent-rgb) / 0.7);
+        color: var(--global-text-color);
+      }
+    }
+
+    .periodical {
+      font-size: 0.92rem;
+
+      &,
+      em {
+        color: var(--global-text-color-light);
+      }
+    }
+
+    .links {
+      margin-top: 0.5rem;
+
+      &:empty {
+        display: none;
+      }
+
+      a.btn {
+        margin: 0 0.35rem 0 0;
+        padding: 0.28rem 0.75rem;
+        border-color: var(--global-divider-color);
+        border-radius: var(--mo-radius);
+        font-family: var(--mo-font-mono);
+        font-size: 0.62rem;
+        font-weight: 500;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: var(--global-text-color-light);
+        transition:
+          color 0.25s ease,
+          border-color 0.25s ease;
+
+        &:hover {
+          border-color: var(--global-theme-color);
+          color: var(--global-theme-color);
+        }
+      }
+    }
+
+    .hidden pre {
+      margin: 0.75rem 0 0;
+      padding: 0.9rem 1.1rem;
+      text-align: left;
+    }
+  }
+}
+
+// phones: the venue chip hugs its label instead of spanning the row
+// (max-width, because the gem's .w-100 width cannot be overridden)
+@media (max-width: 575.98px) {
+  .publications ol.bibliography li .abbr abbr {
+    max-width: fit-content;
+    padding-inline: 0.8em;
+  }
+}
+
+// filter box on the publications page
+.bibsearch-form-input,
+.newsletter-form-input {
+  max-width: 22rem;
+  padding: 0.6rem 0.9rem;
+  border-color: var(--global-divider-color);
+  border-radius: var(--mo-radius);
+  background: transparent;
+  box-shadow: none;
+  font-family: var(--mo-font-mono);
+  font-size: 0.8rem;
+  letter-spacing: 0.02em;
+  color: var(--global-text-color);
+  transition: border-color 0.25s ease;
+
+  &::placeholder {
+    color: var(--global-text-color-light);
+    opacity: 0.8;
+  }
+
+  &:focus {
+    border-color: var(--global-theme-color);
+  }
+}
+
+// ─── Cards (projects, repositories) ──────────────────────────────────────────
+
+.card {
+  border: 1px solid var(--global-divider-color);
+  border-radius: var(--mo-radius);
+  background-color: var(--mo-surface);
+  box-shadow: none;
+}
+
+.hoverable:hover {
+  box-shadow: 0 0 0 1px var(--mo-line-strong);
+}
+
+// cards in a row share one height instead of floating at different offsets
+.repositories.d-flex {
+  align-items: stretch;
+}
+
+// (.repositories prefix throughout: assets/css/repo-cards.css loads after this file)
+.repositories .repo-card {
+  border-radius: var(--mo-radius);
+  background-color: transparent;
+  transition:
+    border-color 0.35s ease,
+    background-color 0.35s ease;
+
+  &:hover {
+    border-color: rgb(var(--mo-accent-rgb) / 0.55);
+    background-color: var(--mo-surface);
+    background-image: radial-gradient(16rem circle at var(--mx, 50%) var(--my, 50%), rgb(var(--mo-accent-rgb) / 0.08), transparent 72%);
+  }
+}
+
+.repositories .repo-card-header {
+  font-weight: 600;
+}
+
+.repositories .repo-card-meta {
+  font-family: var(--mo-font-mono);
+  font-size: 0.74rem;
+  letter-spacing: 0.03em;
+  color: var(--global-text-color-light);
+
+  span {
+    color: inherit;
+  }
+}
+
+#toc-sidebar .toc-link {
+  font-family: var(--mo-font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.04em;
+  color: var(--global-text-color-light);
+}
+
+// ─── Contact row ─────────────────────────────────────────────────────────────
+
+// (scoped to the page body: the navbar's icon row also carries .social)
+.post .social {
+  margin-top: 3.5rem;
+  padding-top: 2.25rem;
+  border-top: 1px solid var(--global-divider-color);
+
+  .contact-icons {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.75rem;
+    font-size: 1.05rem;
+
+    a {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 2.9rem;
+      height: 2.9rem;
+      border: 1px solid var(--global-divider-color);
+      border-radius: var(--mo-radius);
+      transition: border-color 0.35s ease;
+
+      img,
+      svg {
+        width: 1.2rem;
+        height: 1.2rem;
+        margin: 0;
+      }
+
+      i::before {
+        color: var(--global-text-color);
+        transition: color 0.35s ease;
+      }
+
+      &:hover {
+        border-color: var(--global-theme-color);
+
+        i::before {
+          color: var(--global-theme-color);
+        }
+      }
+    }
+  }
+
+  .contact-note {
+    margin-top: 1.1rem;
+    font-family: var(--mo-font-mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.06em;
+    color: var(--global-text-color-light);
+  }
+}
+
+// (:root prefix to outrank the gem's own #back-to-top rule)
+:root #back-to-top {
+  border: 1px solid var(--mo-line-strong);
+  border-radius: var(--mo-radius);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+}
+
+// ─── Motion ──────────────────────────────────────────────────────────────────
+// Everything that moves is opt-in: with "reduce motion" on, the page is static.
+
+@keyframes mo-page-out {
+  to {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes mo-page-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+
+// Stable pieces keep their place while a page change plays; the nav outline
+// travels from the old tab to the new one. (Browsers without cross-document
+// view transitions simply load the next page as usual.)
+.navbar {
+  view-transition-name: mo-nav;
+}
+
+.mo-nav-pill {
+  view-transition-name: mo-nav-pill;
+}
+
+.container[role="main"] {
+  view-transition-name: mo-page;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation-duration: 0.3s;
+  }
+
+  ::view-transition-old(mo-page) {
+    animation: mo-page-out 0.18s ease-in both;
+  }
+
+  ::view-transition-new(mo-page) {
+    animation: mo-page-in 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.08s both;
+  }
+
+  ::view-transition-group(mo-nav-pill) {
+    animation-duration: 0.5s;
+    animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  // sections below the fold ease in as they arrive (classes set by mo-field.js)
+  .mo-reveal {
+    opacity: 0;
+    transform: translateY(12px);
+    transition:
+      opacity 0.8s ease,
+      transform 0.8s var(--mo-ease);
+
+    &.is-in {
+      opacity: 1;
+      transform: none;
+    }
+  }
+}

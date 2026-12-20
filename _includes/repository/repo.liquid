@@ -1,0 +1,41 @@
+{%- comment -%}
+  Local replacement for the theme's repository card: a plain HTML card instead of
+  an image from a third-party stats service. Values come from _data/github_stats.yml
+  and are refreshed in the browser by assets/js/repo-cards.js.
+{%- endcomment -%}
+{% assign repo_parts = include.repository | split: '/' %}
+{% assign repo_stats = site.data.github_stats.repos[include.repository] %}
+{% if site.data.repositories.github_users contains repo_parts.first %}
+  {% assign show_owner = false %}
+{% else %}
+  {% assign show_owner = true %}
+{% endif %}
+
+<div class="repo p-2">
+  <a
+    class="repo-card"
+    href="https://github.com/{{ include.repository }}"
+    data-repo="{{ include.repository }}"
+    {% if repo_stats %}
+      data-prefilled="true"
+    {% endif %}
+  >
+    <div class="repo-card-header">
+      <i class="fa-regular fa-bookmark repo-card-icon"></i>
+      <span class="repo-card-name">
+        {%- if show_owner -%}{{ include.repository }}{%- else -%}{{ repo_parts[1] }}{%- endif -%}
+      </span>
+    </div>
+    <p class="repo-card-description">{{ repo_stats.description | default: '' | escape }}</p>
+    <div class="repo-card-meta">
+      <span class="repo-card-language">
+        {%- if repo_stats.language -%}
+          <span class="repo-card-lang-dot" data-language="{{ repo_stats.language }}"></span>
+          {{- repo_stats.language -}}
+        {%- endif -%}
+      </span>
+      <span class="repo-card-stars"><i class="fa-regular fa-star"></i> {{ repo_stats.stars | default: '—' }}</span>
+      <span class="repo-card-forks"><i class="fa-solid fa-code-branch"></i> {{ repo_stats.forks | default: '—' }}</span>
+    </div>
+  </a>
+</div>

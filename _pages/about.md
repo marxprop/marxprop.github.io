@@ -32,7 +32,6 @@ Before the PhD, I was a machine learning engineer at [dGB Earth Sciences](https:
 Away from research, I play the piano and I'm learning to get better at tennis. -->
 
 
-
 ---
 layout: about
 title: about
@@ -55,10 +54,10 @@ latest_posts:
   enabled: false
 ---
 
-Hi, I'm Matthew. I build **machine learning systems and geospatial infrastructure at scale**.
+Hello! I'm Matthew. I build **machine learning systems and geospatial infrastructure at scale**.
 
-I'm a PhD student in the [Department of Geographical Sciences](https://geog.umd.edu) at the University of Maryland, working on machine learning research and applications in remote sensing and agriculture in the Xylem Lab under the supervision of Professor Catherine Nakalembe. My research focuses on deep learning, self-supervised learning, and label-efficient geospatial foundation models for crop mapping and yield forecasting in data-scarce regions. I work on Street2Sat—using roadside imagery to generalize crop mapping across regions with optimal, label-efficient methods—and I was a major contributor to [YieldWatch](https://xylem-lab.github.io/agra/dashboard.html), a machine learning framework for crop-yield forecasting across six African countries, along with an LLM agent that interprets and reports predictions from satellite signals for early-warning bulletins.
+I am a PhD student in [Geographical Sciences](https://geog.umd.edu) at the University of Maryland, working in the Xylem Lab under the supervision of Professor Catherine Nakalembe. My research focuses on deep learning, self-supervised learning, and label-efficient geospatial foundation models for remote sensing and agriculture. I work on Street2Sat, using roadside imagery to generalize crop mapping across regions with optimal, label-efficient methods. I was also a major contributor to [YieldWatch](https://xylem-lab.github.io/agra/dashboard.html), a machine learning framework for crop-yield forecasting across six African countries, along with an LLM agent that interprets and reports predictions from satellite signals for early-warning bulletins.
 
-Before beginning my PhD, I spent several years across ML research, core frameworks, and large-scale deployment at [dGB Earth Sciences](https://dgbes.com), where I built and maintained [dgbpy](https://github.com/OpendTect/dgbpy) and distributed inference systems powering subsurface ML in [OpendTect](https://www.opendtect.org) for thousands of analysts.
+Before the PhD, I was a machine learning engineer at [dGB Earth Sciences](https://dgbes.com), researching and deploying machine learning models for seismic interpretation and building distributed large-scale ML inference. Along the way I have built and maintained [dgbpy](https://github.com/OpendTect/dgbpy), the machine learning framework behind [OpendTect](https://www.opendtect.org) used by thousands of subsurface analysts, and won the SEAM/NVIDIA AI GPU Hackathon and two [Zindi](https://zindi.africa) machine learning hackathons.
 
-Outside of work, I play the piano and am working on getting better at tennis.
+Away from research, I play the piano and I'm learning to get better at tennis.

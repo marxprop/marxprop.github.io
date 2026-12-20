@@ -1,0 +1,72 @@
+/* Plain repository cards for the repositories page. Colours follow the theme. */
+
+.repositories .repo {
+  width: 100%;
+}
+
+@media (min-width: 768px) {
+  .repositories .repo {
+    width: 50%;
+  }
+}
+
+.repo-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  height: 100%;
+  min-height: 9rem;
+  padding: 1.1rem 1.25rem;
+  border: 1px solid var(--global-divider-color);
+  border-radius: 8px;
+  background-color: var(--global-card-bg-color);
+  color: var(--global-text-color);
+  text-decoration: none;
+}
+
+.repo-card:hover {
+  border-color: var(--global-theme-color);
+  text-decoration: none;
+}
+
+.repo-card-user {
+  max-width: 16rem;
+}
+
+.repo-card-header {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  color: var(--global-theme-color);
+  font-weight: 700;
+}
+
+.repo-card-name {
+  overflow-wrap: anywhere;
+}
+
+.repo-card-description {
+  flex: 1;
+  margin: 0;
+  color: var(--global-text-color-light);
+  font-size: 0.95rem;
+  line-height: 1.45;
+}
+
+.repo-card-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem 1rem;
+  color: var(--global-text-color);
+  font-size: 0.9rem;
+}
+
+.repo-card-lang-dot {
+  display: inline-block;
+  width: 0.7rem;
+  height: 0.7rem;
+  margin-right: 0.4rem;
+  border-radius: 50%;
+  background-color: #858585;
+}

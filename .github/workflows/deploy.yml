@@ -70,7 +70,8 @@ jobs:
       - name: Setup Ruby 💎
         uses: ruby/setup-ruby@v1
         with:
-          ruby-version: "3.3.5"
+          # "3.3" = newest 3.3.x. An exact patch such as 3.3.5 is not built for GitHub's newer runner images.
+          ruby-version: "3.3"
           bundler-cache: true
       - name: Setup Python 🐍
         uses: actions/setup-python@v7

@@ -19,3 +19,46 @@ vendor
 # Python bytecode from bin/ helper scripts
 __pycache__/
 *.pyc
+
+# ─────────────────────────────────────────────────────────────────────────────
+# Kept on this machine, not published.
+# These came with the al-folio template (or are local tooling) and the deployed
+# site does not need them. The files stay in this folder; git just leaves them out.
+# To publish one again: delete its line here, then `git add <path>`.
+# ─────────────────────────────────────────────────────────────────────────────
+
+# template documentation and its test suite
+docs/
+test/
+
+# AI-assistant instructions and skills
+AGENTS.md
+CLAUDE.md
+.agents/
+.claude/
+.codex/
+.gemini/
+
+# Docker and dev-container setup (local preview only)
+.devcontainer/
+.dockerignore
+Dockerfile
+docker-compose.yml
+docker-compose-slim.yml
+
+# template maintenance tooling
+.all-contributorsrc
+.git-blame-ignore-revs
+.lycheeignore
+.pre-commit-config.yaml
+bin/
+
+# unused template leftovers
+_data/featured_plugins.yml
+assets/img/template_error.png
+
+# GitHub: keep only the workflow that builds and deploys the site
+.github/*
+!.github/workflows/
+.github/workflows/*
+!.github/workflows/deploy.yml
